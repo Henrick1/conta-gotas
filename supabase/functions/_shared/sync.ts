@@ -34,6 +34,8 @@ function nextPath(res: any, accountId: string): string | null {
     return u.pathname + u.search;
   }
   if (raw.startsWith("/")) return raw;
+  if (raw.startsWith("?")) return `/v2/transactions${raw}`;
+  if (raw.includes("=")) return `/v2/transactions?${raw}`;
   return `/v2/transactions?${new URLSearchParams({ accountId, cursor: raw })}`;
 }
  
